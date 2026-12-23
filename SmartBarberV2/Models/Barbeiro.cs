@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
 
 public class Barbeiro : Pessoa
 {
@@ -9,8 +8,7 @@ public class Barbeiro : Pessoa
 
     public string? Bairro { get; set; }
 
-    [Required(ErrorMessage = "O CEP é obrigatório.")]
-    public int CepId { get; set; }
+    public int? CepId { get; set; }
 
     public Cep? Cep { get; set; }
 

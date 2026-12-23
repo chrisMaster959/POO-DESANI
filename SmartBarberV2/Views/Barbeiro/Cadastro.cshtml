@@ -1,3 +1,5 @@
+@model Barbeiro
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -41,6 +43,11 @@
       Completar Cadastro de Barbeiro
     </h3>
 
+    @if (ViewBag.Erro != null)
+    {
+      <div class="alert alert-danger" role="alert">@ViewBag.Erro</div>
+    }
+
     <div class="mb-3">
       <label class="form-label">Logradouro</label>
 
@@ -48,6 +55,7 @@
         type="text"
         class="form-control"
         name="Logradouro"
+        value="@Model?.Logradouro"
         required>
     </div>
 
@@ -58,6 +66,7 @@
         type="number"
         class="form-control"
         name="Nr_Logradouro"
+        value="@Model?.Nr_Logradouro"
         required>
     </div>
 
@@ -68,6 +77,7 @@
         type="text"
         class="form-control"
         name="Bairro"
+        value="@Model?.Bairro"
         required>
     </div>
 

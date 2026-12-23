@@ -21,7 +21,7 @@ public class BarbeiroController : Controller
     }
 
     [HttpPost]
-    public ActionResult Cadastro(Barbeiro barbeiroForm)
+    public ActionResult Cadastro(Barbeiro barbeiroForm, string? CepNumero)
     {
         var usuarioId = HttpContext.Session.GetInt32("UsuarioId");
 
@@ -57,6 +57,20 @@ public class BarbeiroController : Controller
             return NotFound();
         }
 
+        // busca o CEP pelo número, ignorando hífen e espaços
+        var numeroCep = (CepNumero ?? "").Replace("-", "").Replace(" ", "");
+
+        var cep = db.Cep
+            .FirstOrDefault(c => c.Numero.Replace("-", "").Replace(" ", "") == numeroCep);
+
+        if (cep == null)
+        {
+            ViewBag.Erro = "CEP não encontrado. Escolha um CEP da lista.";
+            ViewBag.Ceps = db.Cep.ToList();
+
+            return View(barbeiroForm);
+        }
+
         // INSERT SOMENTE na tabela derivada
         db.Database.ExecuteSqlRaw(@"
         INSERT INTO Barbeiro
@@ -80,7 +94,7 @@ public class BarbeiroController : Controller
         barbeiroForm.Logradouro,
         barbeiroForm.Nr_Logradouro,
         barbeiroForm.Bairro,
-        barbeiroForm.CepId);
+        cep.Id);
 
         return RedirectToAction("Escolha", "Servico");
     }
